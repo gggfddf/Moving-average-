@@ -1,0 +1,96 @@
+# Deep Learning Market Signal Probability - Task Master
+# All tasks and subtasks as checklist format
+
+tasks:
+  - name: "Data Pipeline Setup"
+    status: "pending"
+    subtasks:
+      - name: "Load historical OHLCV data"
+        status: "pending"
+        description: "Load and validate market data from data/raw/"
+        
+      - name: "Align data across timeframes"
+        status: "pending"
+        description: "Resample and align all timeframes to base timeframe"
+        
+      - name: "Store clean unified dataset"
+        status: "pending"
+        description: "Save processed data to data/processed/"
+
+  - name: "Feature Engineering"
+    status: "pending"
+    subtasks:
+      - name: "Compute SMA/EMA/WMA (1–200)"
+        status: "pending"
+        description: "Generate all moving averages from period 1 to 200"
+        
+      - name: "Calculate MA distances, z-scores"
+        status: "pending"
+        description: "Compute price distance from each MA and z-score deviations"
+        
+      - name: "Detect momentum divergences"
+        status: "pending"
+        description: "Identify momentum divergence patterns across timeframes"
+        
+      - name: "Generate crossover patterns"
+        status: "pending"
+        description: "Create all possible 2-4+ MA crossover combinations"
+        
+      - name: "Merge multi-timeframe signals"
+        status: "pending"
+        description: "Combine signals from all timeframes into unified feature set"
+
+  - name: "Model Architecture"
+    status: "pending"
+    subtasks:
+      - name: "Define input layers for all features"
+        status: "pending"
+        description: "Create input layers for MA, crossover, and reversion features"
+        
+      - name: "Add multi-branch architecture"
+        status: "pending"
+        description: "Build separate branches for MA, crossovers, reversion signals"
+        
+      - name: "Compile model with binary classification loss"
+        status: "pending"
+        description: "Use BCE loss for starter signal probability prediction"
+
+  - name: "Training & Evaluation"
+    status: "pending"
+    subtasks:
+      - name: "Train with cross-validation"
+        status: "pending"
+        description: "Train model using k-fold cross-validation"
+        
+      - name: "Output AUC, F1, and precision/recall scores"
+        status: "pending"
+        description: "Calculate and display comprehensive evaluation metrics"
+        
+      - name: "Save best model weights"
+        status: "pending"
+        description: "Save the best performing model checkpoint"
+
+  - name: "Starter Probability Inference"
+    status: "pending"
+    subtasks:
+      - name: "Run model on validation data"
+        status: "pending"
+        description: "Generate probability predictions on validation set"
+        
+      - name: "Output top signal candidates"
+        status: "pending"
+        description: "Identify signals with starter_probability > threshold"
+
+# Progress tracking
+progress:
+  total_tasks: 5
+  total_subtasks: 15
+  completed_tasks: 0
+  completed_subtasks: 0
+
+# Notes
+notes:
+  - "Focus on starter signal probability, not real-time predictions"
+  - "No exoskeleton modeling or price prediction"
+  - "Prioritize interpretability and training stability"
+  - "Use only essential libraries: pandas, numpy, tensorflow/pytorch, ta"

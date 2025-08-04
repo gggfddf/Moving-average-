@@ -1,0 +1,87 @@
+# Deep Learning Market Signal Probability Model Configuration
+
+# Timeframes for multi-timeframe analysis
+timeframes:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M10
+  - M12
+  - M15
+  - M20
+  - M30
+  - H1
+  - H2
+  - H3
+  - H4
+  - H6
+  - H8
+  - H12
+  - Daily
+  - Weekly
+  - Monthly
+
+# Moving Average periods (1-200 as specified)
+ma_periods:
+  min: 1
+  max: 200
+  step: 1
+
+# Feature Engineering Settings
+features:
+  # Moving Averages
+  sma_enabled: true
+  ema_enabled: true
+  wma_enabled: true
+  
+  # Mean Reversion
+  z_score_threshold: 2.0
+  momentum_lookback: 14
+  
+  # Crossovers
+  min_crossover_ma: 2
+  max_crossover_ma: 4
+  
+  # Multi-timeframe
+  base_timeframe: M1
+  resample_method: 'ohlc'
+
+# Model Architecture
+model:
+  architecture: 'deep_classifier'
+  input_dropout: 0.1
+  hidden_layers: [512, 256, 128, 64]
+  dropout_rates: [0.3, 0.3, 0.2, 0.1]
+  activation: 'relu'
+  output_activation: 'sigmoid'
+  
+# Training Settings
+training:
+  batch_size: 64
+  epochs: 100
+  learning_rate: 0.001
+  validation_split: 0.2
+  early_stopping_patience: 10
+  class_weight_balanced: true
+  
+# Evaluation
+evaluation:
+  threshold: 0.5
+  metrics: ['auc', 'f1', 'precision', 'recall']
+  cross_validation_folds: 5
+  
+# Data Settings
+data:
+  min_data_points: 1000
+  train_test_split: 0.8
+  random_state: 42
+  
+# Output Settings
+output:
+  save_model: true
+  save_features: true
+  probability_threshold: 0.7
+  top_signals_count: 10
